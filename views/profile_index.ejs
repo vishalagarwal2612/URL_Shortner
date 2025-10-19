@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Profile</title>
+  <link rel="stylesheet" href="/profile_style.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">ShortLink</div>
+    <input type="checkbox" id="toggle-menu" />
+    <label for="toggle-menu" class="menu-icon">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/view-links">View Links</a></li>
+      <% if (!user) { %>
+        <li id="register"><a href="/register">Register</a></li>
+        <li id="login"><a href="/login">Login</a></li>
+      <% } else { %>
+        <li id="profile"><a href="/profile">Profile</a></li>
+        <li id="logout"><a href="/logout">Logout</a></li>
+      <% } %>
+    </ul>
+  </nav>
+
+  <!-- Profile Container -->
+  <main>
+    <div class="profile-container">
+      <!-- Avatar -->
+      <div class="avatar">
+        <%= user.email.charAt(0).toUpperCase() %>
+      </div>
+
+      <!-- User Info -->
+      <h2 class="user-email"><%= user.email %></h2>
+
+      <!-- Email Verification -->
+      <% if (user.isEmailValid) { %>
+        <div class="verification-status verified">✔ Verified</div>
+      <% } else { %>
+        <div class="verification-status not-verified">✖ Not Verified</div>
+        <form action="/verify-email" method="POST">
+          <button type="submit" class="verify-btn">Verify Email</button>
+        </form>
+      <% } %>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-box">
+          <h3><%= user.links %></h3>
+          <p>Short Links Created</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* Import navbar & base style consistency */
+@import url('/style.css');
+
+/* Profile Container */
+.profile-container {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  margin: 20px auto;
+}
+
+/* Avatar */
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #007bff;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+}
+
+/* Email */
+.user-email {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+
+/* Verification Badge */
+.verification-status {
+  display: inline-block;
+  padding: 6px 14px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.verified {
+  background-color: #e6f9ec;
+  color: #1e7d34;
+  border: 1px solid #1e7d34;
+}
+
+.not-verified {
+  background-color: #fdeaea;
+  color: #b3261e;
+  border: 1px solid #b3261e;
+}
+
+/* Verify Email Button */
+.verify-btn {
+  margin-top: 10px;
+  padding: 8px 18px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.verify-btn:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+.verify-btn:active {
+  transform: translateY(0);
+}
+
+/* Stats Section */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: #f5f7fa;
+  border-radius: 12px;
+  padding: 20px 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.stat-box h3 {
+  margin-bottom: 6px;
+  font-size: 22px;
+  color: #007bff;
+}
+
+.stat-box p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .profile-container {
+    padding: 25px 20px;
+  }
+
+  .avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+  }
+
+  .user-email {
+    font-size: 16px;
+  }
+
+  .verification-status {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+
+  .verify-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  .stat-box h3 {
+    font-size: 18px;
+  }
+
+  .stat-box p {
+    font-size: 12px;
+  }
+}

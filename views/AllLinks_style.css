@@ -1,0 +1,347 @@
+/* Reuse your existing reset and container styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 700px; /* increased from 500px */
+  text-align: center;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+/* Heading */
+.container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Links list */
+.links-list {
+  text-align: left;
+}
+
+.link-item {
+  margin-bottom: 15px;
+  word-break: break-all;
+}
+
+.link-item a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.link-item a:hover {
+  text-decoration: underline;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 10px 0;
+}
+
+/* Button */
+.button-group {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+/* Paragraphs */
+.links-list p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+/* Strong text */
+.links-list strong {
+  color: #222;
+  font-weight: 600;
+}
+
+/* Anchor links */
+.links-list a {
+  color: #007bff;
+  word-break: break-all;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.links-list a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* No links message / error message */
+.links-list p#empty,
+.links-list p#error {
+  font-style: italic;
+  color: #999;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Heading refinement */
+.container h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) {
+  .container {
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .container h2 {
+    font-size: 18px;
+  }
+
+  input[type="url"],
+  input[type="text"] {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  button {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .link-item p {
+    font-size: 13px;
+  }
+}
+/* Container for each link item */
+.link-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+/* Text area holding the short and original links */
+.link-text {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Delete button */
+.delete-btn {
+  padding: 8px 14px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+/* Make sure links wrap nicely on small screens */
+.link-item p {
+  word-break: break-word;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .link-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .delete-btn {
+    width: 100%;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .link-text p {
+    font-size: 14px;
+  }
+
+  .container h2 {
+    font-size: 20px;
+  }
+}
+.no-links {
+  font-size: 15px;
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  margin-top: 20px;
+}
+.navbar {
+  width: 100%;
+  background-color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #333;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+  font-size: 20px;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #007bff;
+  background-color: rgba(0, 123, 255, 0.1);
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Hamburger menu */
+.menu-icon {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#toggle-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: none;
+  }
+
+  #toggle-menu:checked + .menu-icon + .nav-links {
+    display: flex;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+.main-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+/* Container for copy, edit, delete icons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Apply consistent icon styling using existing delete-btn class */
+.action-buttons .delete-btn {
+  background-color: white; /* neutral gray */
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+/* Individual button hover colors */
+.action-buttons .delete-btn:hover {
+  background-color: white;
+}
+
+/* Optional: distinguish delete button visually */
+.action-buttons .delete-btn:last-child {
+  background-color: white;
+}
+
+.action-buttons .delete-btn:last-child:hover {
+  background-color: white;
+}
+
+/* Mobile-friendly adjustments */
+@media (max-width: 600px) {
+  .action-buttons {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .action-buttons .delete-btn {
+    flex: 1;
+    margin: 4px 0;
+    font-size: 14px;
+  }
+}
+
+

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Shortened Links</title>
+  <link rel="stylesheet" href="/AllLinks_style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">ShortLink</div>
+    <input type="checkbox" id="toggle-menu" />
+    <label for="toggle-menu" class="menu-icon">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/view-links">View Links</a></li>
+
+      <% if (!user) { %>
+        <li id="register"><a href="/register">Register</a></li>
+        <li id="login"><a href="/login">Login</a></li>
+      <% } else { %>
+        <li id="profile"><a href="/profile">Profile</a></li>
+        <li id="logout"><a href="/logout">Logout</a></li>
+      <% } %>
+      
+    </ul>
+  </nav>
+
+  <main class="main-section">
+    <div class="container">
+      <h2>All Shortened Links</h2>
+      <div class="links-list" id="linksList"></div>
+      <div class="button-group">
+        <button onclick="window.location.href='/'">Back</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/AllLinks_script.js"></script>
+</body>
+</html>

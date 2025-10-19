@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | ShortLink</title>
+  <link rel="stylesheet" href="/Login_style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">ShortLink</div>
+    <input type="checkbox" id="toggle-menu" />
+    <label for="toggle-menu" class="menu-icon">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/view-links">View Links</a></li>
+
+      <% if (!user) { %>
+        <li id="register"><a href="/register">Register</a></li>
+        <li id="login"><a href="/login">Login</a></li>
+      <% } else { %>
+        <li id="logout"><a href="/logout">Logout</a></li>
+      <% } %>
+    </ul>
+  </nav>
+
+  <main class="main-section">
+    <div class="container">
+      <h2>Login</h2>
+
+      <% if (errors && errors.length > 0) { %>
+        <div class="error-messages">
+          <% errors.forEach(error => { %>
+            <p class="message"><%= error %></p>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <form id="loginForm" method="POST" action="/login">
+        <input type="email" id="email" name="email" placeholder="Email" autocomplete="off" required />
+        <input type="password" id="password" name="password" placeholder="Password" autocomplete="off" required />
+        <label class="show-password">
+          <input type="checkbox" id="showPassword" /> Show Password
+        </label>
+        <div class="button-group">
+          <button type="submit" id="LoginButton">Login</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const showPassword = document.getElementById("showPassword");
+    const passwordField = document.getElementById("password");
+
+    showPassword.addEventListener("change", () => {
+      passwordField.type = showPassword.checked ? "text" : "password";
+    });
+  </script>
+</body>
+</html>

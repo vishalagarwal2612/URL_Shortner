@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">ShortLink</div>
+    <input type="checkbox" id="toggle-menu" />
+    <label for="toggle-menu" class="menu-icon">&#9776;</label>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/view-links">View Links</a></li>
+
+      <% if (!user) { %>
+        <li id="register"><a href="/register">Register</a></li>
+        <li id="login"><a href="/login">Login</a></li>
+      <% } else { %>
+        <li id="profile"><a href="/profile">Profile</a></li>
+        <li id="logout"><a href="/logout">Logout</a></li>
+      <% } %>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <main>
+    <div class="container">
+      <h2>URL Shortener</h2>
+
+      <% if (errors && errors.length > 0) { %>
+        <div class="error-messages">
+          <% errors.forEach(error => { %>
+            <p class="message"><%= error %></p>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <form id="shortenForm" method="POST" action="/AddLink">
+        <input 
+          type="url" 
+          id="urlInput" 
+          placeholder="Enter your long URL" 
+          required 
+          autocomplete="off" 
+          name="URL"
+        />
+        <input 
+          type="text" 
+          id="codeInput" 
+          placeholder="Enter custom shortcode (optional)" 
+          autocomplete="off" 
+          name="ShortCode"
+        />
+        <div class="button-group">
+          <button type="submit" id="SubmitButton">Shorten URL</button>
+          <button type="button" onclick="window.location.href='/view-links'">View All Links</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
